@@ -1,0 +1,11 @@
+{
+  "hosting": [
+    {
+      "site": "lethaboscofield",
+      "source": ".",
+      "frameworksBackend": {
+        "region": "us-central1"
+      }
+    }
+  ]
+}

@@ -4,10 +4,13 @@ import React from "react";
 import 'katex/dist/katex.min.css';
 import { BlockMath } from 'react-katex';
 import Image from 'next/image';
+import Header from "@/components/sections/header";
 
 const Phase1Blog: React.FC = () => {
     return (
+
         <div className="blog-container" style={{ maxWidth: '900px', margin: '0 auto', padding: '2rem', fontFamily: 'system-ui, sans-serif', lineHeight: 1.6, color: '#111' }}>
+            <Header />
             {/* Title */}
             <h1 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '1rem' }}>
                 Phase 1 ~ Multimodal Embedding Generator

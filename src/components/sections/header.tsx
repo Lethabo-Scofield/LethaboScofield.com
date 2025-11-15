@@ -16,10 +16,10 @@ const Header = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: "/#Projects", label: "Projects" },
-    { href: "/blog", label: "Blog" },
-    { href: "/#About", label: "About" },
-    { href: "/#Contact", label: "Contact" },
+    { href: "/#projects", label: "Projects" },
+    { href: "/blogs", label: "Blog" },
+    { href: "/#about", label: "About" },
+    { href: "/#contact", label: "Contact" },
   ];
 
   return (

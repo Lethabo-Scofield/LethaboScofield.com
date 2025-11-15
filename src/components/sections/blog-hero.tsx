@@ -9,12 +9,12 @@ import React from 'react';
 const BlogHero = () => {
   return (
     <section className="text-center pt-24">
-      <h1 className="mb-4">
-        ....
+      <h1 className="mb-4 text-4xl font-bold text-gray-900">
+        Welcome Fam
       </h1>
       <div className="content pb-20">
-        <p className="text-subtitle">
-          Shared..
+        <p className="text-subtitle text-gray-600 text-lg">
+          My projects, experiments, and thoughts on AI, data, and innovation
         </p>
       </div>
     </section>
