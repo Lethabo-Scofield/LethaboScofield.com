@@ -16,20 +16,21 @@ const Header = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: "/tinker/", label: "Tinker" },
-    { href: "/blog/", label: "Blog" },
-    { href: "/#join-us", label: "Join us" },
+    { href: "/#Projects", label: "Projects" },
+    { href: "/blog", label: "Blog" },
+    { href: "/#About", label: "About" },
+    { href: "/#Contact", label: "Contact" },
   ];
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
         <div className="container flex h-[69px] items-center justify-between">
           <Link
             href="/"
             className="text-logo transition-colors hover:text-black"
           >
-            THINKING MACHINES
+            Lethabo (Scofield)
           </Link>
 
           <div className="flex items-center space-x-6">
@@ -64,7 +65,7 @@ const Header = () => {
               onClick={() => setIsMenuOpen(false)}
               className="text-logo"
             >
-              THINKING MACHINES
+              Lethabo (Scofield)
             </Link>
             <button onClick={() => setIsMenuOpen(false)} aria-label="Close menu">
               <X className="h-6 w-6 text-foreground" />

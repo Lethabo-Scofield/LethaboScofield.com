@@ -3,52 +3,16 @@ import Link from 'next/link';
 interface Post {
   date: string;
   title: string;
-  author: string;
+  description: string;
   url: string;
 }
 
 const postsData: Post[] = [
   {
-    date: 'Nov 7',
-    title: 'Tinker: Call for Community Projects',
-    author: 'Thinking Machines Lab',
-    url: '/blog/call-for-community-projects/',
-  },
-  {
-    date: 'Oct 29',
-    title: 'Announcing Tinker Research and Teaching Grants',
-    author: 'Thinking Machines Lab',
-    url: '/blog/tinker-research-and-teaching-grants/',
-  },
-  {
-    date: 'Oct 27',
-    title: 'On-Policy Distillation',
-    author: 'Kevin Lu in collaboration with others at Thinking Machines',
-    url: '/blog/on-policy-distillation/',
-  },
-  {
-    date: 'Oct 1',
-    title: 'Announcing Tinker',
-    author: 'Thinking Machines Lab',
-    url: '/blog/announcing-tinker/',
-  },
-  {
-    date: 'Sep 29',
-    title: 'LoRA Without Regret',
-    author: 'John Schulman in collaboration with others at Thinking Machines',
-    url: '/blog/lora/',
-  },
-  {
-    date: 'Sep 26',
-    title: 'Modular Manifolds',
-    author: 'Jeremy Bernstein',
-    url: '/blog/modular-manifolds/',
-  },
-  {
-    date: 'Sep 10',
-    title: 'Defeating Nondeterminism in LLM Inference',
-    author: 'Horace He in collaboration with others at Thinking Machines',
-    url: '/blog/defeating-nondeterminism-in-llm-inference/',
+    date: 'Nov 15',
+    title: 'Multimodal Embedding Generator',
+    description: 'Phase 1: Creating unified embeddings for images and text using CLIP for multimodal AI exploration.',
+    url: '/blogs/multimodal-embedding',
   },
 ];
 
@@ -67,7 +31,7 @@ const BlogPostList = () => {
                   {post.title}
                 </h2>
                 <p className="author-date text-[0.9375rem] leading-normal text-secondary-text">
-                  {post.author}
+                  {post.description}
                   <span className="mobile-date-separator md:hidden">
                     <span className="separator mx-1.5">·</span>
                     <time>{post.date}</time>

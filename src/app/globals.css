@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -6,7 +6,7 @@
 
 @theme {
   /* Shadcn/UI colors */
-  --color-background: #fafafa;
+  --color-background: #ffffff;
   --color-foreground: #333333;
 
   --color-card: #ffffff;
@@ -16,7 +16,7 @@
   --color-popover-foreground: #333333;
 
   --color-primary: #333333;
-  --color-primary-foreground: #fafafa;
+  --color-primary-foreground: #ffffff;
 
   --color-secondary: #e5e5e5;
   --color-secondary-foreground: #333333;
@@ -28,7 +28,7 @@
   --color-accent-foreground: #333333;
 
   --color-destructive: #ef4444;
-  --color-destructive-foreground: #fafafa;
+  --color-destructive-foreground: #ffffff;
 
   --color-border: #e5e5e5;
   --color-input: #e5e5e5;
@@ -43,7 +43,7 @@
   --color-sidebar: #f7f7f7;
   --color-sidebar-foreground: #404040;
   --color-sidebar-primary: #1a1a1a;
-  --color-sidebar-primary-foreground: #fafafa;
+  --color-sidebar-primary-foreground: #ffffff;
   --color-sidebar-accent: #f0f0f0;
   --color-sidebar-accent-foreground: #1a1a1a;
   --color-sidebar-border: #d4d4d8;
@@ -74,7 +74,7 @@
   }
 
   /* Custom design tokens */
-  --color-primary-background: #fafafa;
+  --color-primary-background: #ffffff;
   --color-primary-text: #333333;
   --color-secondary-text: #666666;
   --color-tertiary-text: #999999;

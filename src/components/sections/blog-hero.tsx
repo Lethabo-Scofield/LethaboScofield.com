@@ -10,11 +10,11 @@ const BlogHero = () => {
   return (
     <section className="text-center pt-24">
       <h1 className="mb-4">
-        Connectionism
+        ....
       </h1>
       <div className="content pb-20">
         <p className="text-subtitle">
-          Shared science and news from the team
+          Shared..
         </p>
       </div>
     </section>
