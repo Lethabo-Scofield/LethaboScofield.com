@@ -3,7 +3,7 @@ import Link from 'next/link';
 interface Post {
   date: string;
   title: string;
-  description: string;
+  description?: string;
   url: string;
 }
 
@@ -11,32 +11,29 @@ const postsData: Post[] = [
   {
     date: 'Nov 15',
     title: 'Multimodal Embedding Generator',
-    description: 'Phase 1: Creating unified embeddings for images and text using CLIP for multimodal AI exploration.',
     url: '/blogs/multimodal-embedding',
   },
 ];
 
 const BlogPostList = () => {
   return (
-    <div className="post-group mt-16">
-      <ul className="space-y-8">
+    <div className="mt-12 px-4 sm:px-6">
+      <ul className="space-y-6">
         {postsData.map((post) => (
-          <li key={post.url}>
-            <Link href={post.url} className="post-item-link group block md:flex md:items-start">
-              <time className="desktop-time hidden w-24 flex-shrink-0 text-sm leading-[1.4] text-secondary-text md:block">
+          <li key={post.url} className="border-b border-gray-200 pb-4 last:border-none">
+            <Link href={post.url} className="block md:flex md:items-start group">
+              <time className="md:w-24 text-sm text-gray-500 mb-2 md:mb-0 md:flex-shrink-0">
                 {post.date}
               </time>
-              <div className="post-info flex-1 md:pl-8">
-                <h2 className="post-title mb-1 text-[1.375rem] font-semibold leading-[1.3] tracking-[-0.01em] text-foreground transition-colors group-hover:text-black">
+              <div className="flex-1 md:pl-6">
+                <h2 className="text-lg sm:text-xl font-semibold leading-tight text-gray-900 group-hover:text-gray-800">
                   {post.title}
                 </h2>
-                <p className="author-date text-[0.9375rem] leading-normal text-secondary-text">
-                  {post.description}
-                  <span className="mobile-date-separator md:hidden">
-                    <span className="separator mx-1.5">·</span>
-                    <time>{post.date}</time>
-                  </span>
-                </p>
+                {post.description && (
+                  <p className="mt-1 text-sm sm:text-base text-gray-600">
+                    {post.description}
+                  </p>
+                )}
               </div>
             </Link>
           </li>
