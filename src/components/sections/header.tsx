@@ -9,82 +9,83 @@ const Header = () => {
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "auto";
-    // Cleanup function to restore scroll on component unmount
     return () => {
       document.body.style.overflow = "auto";
     };
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: "/#projects", label: "Projects" },
     { href: "/blogs", label: "Blog" },
-    { href: "/#about", label: "About" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/about", label: "About" },
+    { href: "/connect", label: "Connect" },
   ];
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
-        <div className="container flex h-[69px] items-center justify-between">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur">
+        <div className="container mx-auto flex h-[72px] items-center justify-between px-4">
           <Link
             href="/"
-            className="text-logo transition-colors hover:text-black"
+            className="text-lg font-semibold tracking-tight hover:text-black transition-colors"
           >
             Lethabo (Scofield)
           </Link>
 
-          <div className="flex items-center space-x-6">
-            <nav className="hidden items-center space-x-6 md:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-nav-link transition-colors hover:text-black"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+          <nav className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-nav-link hover:text-black transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-            <button
-              className="md:hidden"
-              onClick={() => setIsMenuOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu className="h-6 w-6 text-foreground" />
-            </button>
-          </div>
+          <button
+            className="md:hidden"
+            onClick={() => setIsMenuOpen(true)}
+            aria-label="Open navigation menu"
+          >
+            <Menu className="h-6 w-6 text-foreground" />
+          </button>
         </div>
       </header>
 
       {isMenuOpen && (
         <div className="fixed inset-0 z-50 bg-background md:hidden">
-          <div className="container flex h-[69px] items-center justify-between">
+          <div className="flex items-center justify-between h-[72px] px-4 border-b">
             <Link
               href="/"
               onClick={() => setIsMenuOpen(false)}
-              className="text-logo"
+              className="text-lg font-semibold tracking-tight"
             >
               Lethabo (Scofield)
             </Link>
-            <button onClick={() => setIsMenuOpen(false)} aria-label="Close menu">
+            <button
+              onClick={() => setIsMenuOpen(false)}
+              aria-label="Close navigation menu"
+            >
               <X className="h-6 w-6 text-foreground" />
             </button>
           </div>
-          <nav className="container mt-8 flex flex-col items-center space-y-6 text-center">
+
+          <nav className="flex flex-col items-center space-y-8 mt-12 text-center">
             <Link
               href="/"
-              className="text-lg font-medium text-foreground transition-colors hover:text-black"
               onClick={() => setIsMenuOpen(false)}
+              className="text-xl font-medium hover:text-black transition-colors"
             >
               Home
             </Link>
+
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-lg font-medium text-foreground transition-colors hover:text-black"
                 onClick={() => setIsMenuOpen(false)}
+                className="text-xl font-medium hover:text-black transition-colors"
               >
                 {link.label}
               </Link>

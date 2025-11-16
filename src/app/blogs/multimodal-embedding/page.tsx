@@ -4,91 +4,154 @@ import React from "react";
 import 'katex/dist/katex.min.css';
 import { BlockMath } from 'react-katex';
 import Image from 'next/image';
+import { FiGithub } from "react-icons/fi";
 import Header from "@/components/sections/header";
 
-const Phase1Blog: React.FC = () => {
+const MultimodalBlog: React.FC = () => {
     return (
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-sans text-gray-900">
+        <>
             <Header />
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 font-sans text-gray-900">
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">Multimodal Embedding Generator</h1>
-            <p className="text-sm text-gray-500 mb-6">Date: Nov 15</p>
 
-            <div className="text-center mb-6">
-                <Image
-                    src="/images/multimodal_header.png"
-                    alt="Multimodal AI Illustration"
-                    width={800}
-                    height={400}
-                    className="rounded-lg w-full h-auto object-cover"
-                />
-            </div>
+                <article className="space-y-12">
 
-            <section className="mb-6">
-                <p className="text-base sm:text-lg leading-relaxed">
-                    Phase 1 of my multimodal AI project explores <strong>connecting images and language</strong> in a unified mathematical space. This allows AI to relate visual and textual information systematically.
-                </p>
-            </section>
+                    <header className="space-y-3">
+                        <h1 className="text-3xl sm:text-4xl font-bold">
+                            Multimodal Embedding Generator
+                        </h1>
+                        <p className="text-sm text-gray-500">Nov 16, 2025</p>
+                    </header>
 
-            <section className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-semibold mb-2">Dataset</h2>
-                <p className="mb-2">I created a dataset consisting of image-text pairs:</p>
-                <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm sm:text-base mb-2">
-                    {`multi_modal_dataset/
+                    <figure>
+                        <Image
+                            src="/images/multimodal_header.png"
+                            alt="Multimodal AI Illustration"
+                            width={800}
+                            height={400}
+                            className="rounded-lg w-full h-auto object-cover"
+                        />
+                    </figure>
+
+                    <section className="space-y-4">
+                        <p className="text-lg leading-relaxed">
+                            This project investigates how a neural network can connect images and language by converting them into a shared representation. The goal is to build a system that understands how visual and textual descriptions relate at a structural level. This is the core of many modern AI systems, from semantic search to visual question answering.
+                        </p>
+                    </section>
+
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-semibold">Dataset</h2>
+                        <p className="text-lg leading-relaxed">
+                            The dataset consists of paired images and captions. Each caption describes the content of a specific image. This pairing allows the model to learn how visual features align with language.
+                        </p>
+
+                        <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
+                            {`multi_modal_dataset/
 ├─ images/
 │  ├─ image_001.png
 │  ├─ image_002.png
 │  └─ ...
 └─ captions.json`}
-                </pre>
-                <p className="mb-2">Example entry (captions.json):</p>
-                <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm sm:text-base">
-                    {`{
+                        </pre>
+
+                        <p className="text-lg">Example captions file entry:</p>
+
+                        <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
+                            {`{
   "image_001.png": "A bird perched on a branch",
   "image_002.png": "A futuristic city skyline at night"
 }`}
-                </pre>
-            </section>
+                        </pre>
+                    </section>
 
-            <section className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-semibold mb-2">Embedding Generation</h2>
-                <p className="mb-2">Using <strong>CLIP (ViT-B/32)</strong>, embeddings are generated for both images and text:</p>
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-semibold">Embedding Generation</h2>
 
-                <p className="mb-1">Image embedding:</p>
-                <BlockMath math={`\\mathbf{v}_i = \\frac{\\text{encode\\_image}(I_i)}{\\|\\text{encode\\_image}(I_i)\\|}`} />
+                        <p className="text-lg leading-relaxed">
+                            The system uses CLIP with the ViT-B32 backbone to generate embeddings. Each image and caption is converted into a vector that captures its meaning. These vectors are then normalized to ensure consistent comparison.
+                        </p>
 
-                <p className="mb-1 mt-4">Text embedding:</p>
-                <BlockMath math={`\\mathbf{t}_i = \\frac{\\text{encode\\_text}(T_i)}{\\|\\text{encode\\_text}(T_i)\\|}`} />
+                        <p className="text-lg">Image embedding:</p>
+                        <BlockMath math={`\\mathbf{v}_i = \\frac{f_{\\text{img}}(I_i)}{\\lVert f_{\\text{img}}(I_i) \\rVert}`} />
 
-                <p className="mb-1 mt-4">Cosine similarity is used to relate image and text:</p>
-                <BlockMath math={`\\text{sim}(\\mathbf{v}_i, \\mathbf{t}_j) = \\frac{\\mathbf{v}_i \\cdot \\mathbf{t}_j}{\\|\\mathbf{v}_i\\| \\, \\|\\mathbf{t}_j\\|}`} />
-            </section>
+                        <p className="text-lg mt-4">Text embedding:</p>
+                        <BlockMath math={`\\mathbf{t}_i = \\frac{f_{\\text{text}}(T_i)}{\\lVert f_{\\text{text}}(T_i) \\rVert}`} />
 
-            <section className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-semibold mb-2">Vector Storage</h2>
-                <p className="mb-2">Embeddings are stored as vectors for fast retrieval and analysis:</p>
-                <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm sm:text-base">
-                    {`embeddings/
+                        <p className="text-lg mt-4">Similarity between embeddings is computed using cosine similarity:</p>
+                        <BlockMath math={`\\text{sim}(\\mathbf{v}_i, \\mathbf{t}_j) = \\frac{\\mathbf{v}_i \\cdot \\mathbf{t}_j}{\\lVert \\mathbf{v}_i \\rVert \\lVert \\mathbf{t}_j \\rVert}`} />
+
+                    </section>
+
+                    <section className="space-y-6">
+                        <h2 className="text-2xl font-semibold">Vector Storage</h2>
+
+                        <p className="text-lg leading-relaxed">
+                            Once generated, each embedding is saved for retrieval. This makes it possible to compare new images or text directly against the stored vectors without recomputing the entire dataset.
+                        </p>
+
+                        <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
+                            {`embeddings/
 ├─ embedding_001_image.pt
 ├─ embedding_001_text.pt
 ├─ embedding_002_image.pt
 └─ embedding_002_text.pt`}
-                </pre>
-            </section>
+                        </pre>
+                    </section>
 
-            <section className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-semibold mb-2">References</h2>
-                <ul className="list-disc ml-5 space-y-1 text-base sm:text-lg">
-                    <li><a href="https://proceedings.mlr.press/v139/radford21a" target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">CLIP Learning Transferable Visual Models From Natural Language Supervision</a></li>
-                    <li><a href="https://arxiv.org/abs/2107.07651" target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">ALBEF Align Before Fuse: Vision and Language Representation Learning</a></li>
-                </ul>
-            </section>
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-semibold">Applications</h2>
+                        <p className="text-lg leading-relaxed">
+                            Mapping images and text into a unified vector space creates several practical capabilities.
+                        </p>
+                        <ul className="list-disc ml-6 space-y-2 text-lg">
+                            <li>Searching for images using natural language descriptions.</li>
+                            <li>Measuring similarity between visual and textual concepts.</li>
+                            <li>Building recommendation models that combine both image and text features.</li>
+                            <li>Providing foundations for multimodal AI research and experimentation.</li>
+                        </ul>
+                    </section>
 
-            <section className="mt-8 text-center">
-                <a href="/blog" className="inline-block bg-gray-900 text-white px-6 py-3 rounded-full font-semibold hover:bg-gray-800 transition">Explore Project</a>
-            </section>
-        </div>
+                    <section className="space-y-4">
+                        <h2 className="text-2xl font-semibold">References</h2>
+                        <ul className="list-disc ml-6 space-y-2 text-lg">
+                            <li>
+                                <a href="https://proceedings.mlr.press/v139/radford21a"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline">
+                                    CLIP Learning Transferable Visual Models From Natural Language Supervision
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://arxiv.org/abs/2107.07651"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline">
+                                    ALBEF Align Before Fuse Vision and Language Representation Learning
+                                </a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <footer className="pt-6 border-t">
+                        <p className="text-lg mb-4">
+                            The full implementation including preprocessing, embedding generation and visualization is available here.
+                        </p>
+                        <a
+                            href="https://github.com/Mr-ScoField-hub/multimodal-embeddings.git"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-gray-900 hover:text-gray-700 transition text-lg font-semibold"
+                        >
+                            <FiGithub size={24} />
+                            View the Project on GitHub
+                        </a>
+                    </footer>
+
+                </article>
+            </div>
+        </>
     );
 };
 
-export default Phase1Blog;
+export default MultimodalBlog;

@@ -9,31 +9,36 @@ interface Post {
 
 const postsData: Post[] = [
   {
-    date: 'Nov 15',
+    date: 'Nov 16',
     title: 'Multimodal Embedding Generator',
-    url: '/blogs/multimodal-embedding',
-  },
+    description: 'A walkthrough of how images and text are transformed into a unified vector space.',
+    url: '/blogs/multimodal-embedding'
+  }
 ];
 
 const BlogPostList = () => {
   return (
-    <div className="mt-12 px-4 sm:px-6">
-      <ul className="space-y-6">
+    <div className="mt-16 px-4 sm:px-6 max-w-2xl mx-auto">
+      <ul className="space-y-8 sm:space-y-10">
         {postsData.map((post) => (
-          <li key={post.url} className="border-b border-gray-200 pb-4 last:border-none">
-            <Link href={post.url} className="block md:flex md:items-start group">
-              <time className="md:w-24 text-sm text-gray-500 mb-2 md:mb-0 md:flex-shrink-0">
-                {post.date}
-              </time>
-              <div className="flex-1 md:pl-6">
-                <h2 className="text-lg sm:text-xl font-semibold leading-tight text-gray-900 group-hover:text-gray-800">
-                  {post.title}
-                </h2>
-                {post.description && (
-                  <p className="mt-1 text-sm sm:text-base text-gray-600">
-                    {post.description}
-                  </p>
-                )}
+          <li key={post.url} className="pb-5 border-b border-gray-200 last:border-none">
+            <Link href={post.url} className="block group">
+              <div className="flex flex-col sm:flex-row sm:items-start">
+                <time className="text-sm text-gray-500 mb-2 sm:mb-0 sm:w-24">
+                  {post.date}
+                </time>
+
+                <div className="flex-1 sm:pl-6">
+                  <h2 className="text-lg sm:text-xl font-semibold text-gray-900 group-hover:text-gray-700">
+                    {post.title}
+                  </h2>
+
+                  {post.description && (
+                    <p className="mt-2 text-sm sm:text-base text-gray-600 leading-relaxed">
+                      {post.description}
+                    </p>
+                  )}
+                </div>
               </div>
             </Link>
           </li>
