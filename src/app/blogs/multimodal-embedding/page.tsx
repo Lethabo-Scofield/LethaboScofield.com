@@ -84,7 +84,15 @@ const MultimodalBlog: React.FC = () => {
 
                     <section className="space-y-6">
                         <h2 className="text-2xl font-semibold">Vector Storage</h2>
-
+                        <figure>
+                            <Image
+                                src="/images/vector.jpg"
+                                alt="vector AI Illustration"
+                                width={800}
+                                height={400}
+                                className="rounded-lg w-full h-auto object-cover"
+                            />
+                        </figure>
                         <p className="text-lg leading-relaxed">
                             Once generated, each embedding is saved for retrieval. This makes it possible to compare new images or text directly against the stored vectors without recomputing the entire dataset.
                         </p>
