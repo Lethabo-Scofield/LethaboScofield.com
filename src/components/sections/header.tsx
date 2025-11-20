@@ -15,7 +15,7 @@ const Header = () => {
   }, [isMenuOpen]);
 
   const navLinks = [
-    { href: "/blogs/multimodal-embedding", label: "Blog" },
+    { href: "/", label: "Blog" },
     { href: "/about", label: "About" },
     { href: "/connect", label: "Connect" },
   ];

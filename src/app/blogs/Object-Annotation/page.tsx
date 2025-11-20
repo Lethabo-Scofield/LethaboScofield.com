@@ -34,23 +34,23 @@ const ObjectAnnotationBlog: React.FC = () => {
 
                     <section className="space-y-4 text-lg leading-relaxed">
                         <p>
-                            This project builds a complete object annotation workflow that combines automated predictions from YOLOv8 with sequential human verification. The objective is to accelerate dataset labeling while maintaining high-quality annotations suitable for training reliable vision models.
+                            This project builds an end-to-end object annotation pipeline that integrates YOLOv8 inference with structured human verification. The system accelerates dataset creation by combining automated bounding box prediction with manual review steps that ensure annotation accuracy.
                         </p>
                         <p>
-                            The system processes a folder of raw images, performs detection, and presents each prediction to a human who approves or adjusts the annotation. The output is a curated dataset ready for downstream machine learning pipelines.
+                            Raw images pass through a detection model, then each prediction is inspected by a human who approves or corrects the annotation. Verified samples are exported into standardized formats suitable for training deep learning models.
                         </p>
                     </section>
 
                     <section className="space-y-6">
                         <h2 className="text-2xl font-semibold">Problem Statement</h2>
                         <p className="text-lg leading-relaxed">
-                            Modern deep learning models require high-quality labeled datasets. Manual labeling is slow and inconsistent, which limits the scalability of vision projects. Incorrect bounding boxes degrade convergence, reduce generalization, and introduce model bias.
+                            High performance detection models depend on precise labeled datasets. Manual annotation alone is slow and error prone, which restricts scalability. Inconsistent bounding boxes degrade training stability, introduce label noise, and reduce generalization.
                         </p>
 
                         <ul className="list-disc ml-6 space-y-2 text-lg">
-                            <li>Manual annotation time increases linearly with dataset size.</li>
-                            <li>Human errors introduce noise that weakens model performance.</li>
-                            <li>Few pipelines integrate both automated detection and structured human review.</li>
+                            <li>Annotation latency scales linearly with dataset size.</li>
+                            <li>Human mistakes introduce noisy targets and reduce model performance.</li>
+                            <li>Most workflows lack a combined detection and verification structure.</li>
                         </ul>
                     </section>
 
@@ -58,19 +58,23 @@ const ObjectAnnotationBlog: React.FC = () => {
                         <h2 className="text-2xl font-semibold">Deep Learning Inference Layer</h2>
 
                         <p className="text-lg leading-relaxed">
-                            The platform uses YOLOv8 Nano for bounding box prediction. Each image is processed as an input tensor and passed through a convolutional detector.
+                            The system uses YOLOv8 Nano as the initial detector. Each image is transformed into a tensor and passed through the convolutional backbone and detection head.
                         </p>
 
-                        <BlockMath math={`y_i = f_{\\theta}(x_i)`} />
+                        <div className="border border-gray-300 rounded-lg p-4 bg-gray-50">
+                            <BlockMath math={`y_i = f_{\\theta}(x_i)`} />
+                        </div>
 
                         <p className="text-lg leading-relaxed mt-4">
-                            The model predicts box coordinates, objectness, and class probabilities. The loss function guiding training combines localization error and classification objectives:
+                            YOLO predicts bounding box coordinates, objectness logits, and class distributions. The full objective combines localization, objectness, and classification components:
                         </p>
 
-                        <BlockMath math={`L = \\lambda_{coord}\\sum_i[(x_i - \\hat{x}_i)^2 + (y_i - \\hat{y}_i)^2 + (w_i - \\hat{w}_i)^2 + (h_i - \\hat{h}_i)^2] + \\sum_i BCE(o_i, \\hat{o}_i) + \\sum_i CE(c_i, \\hat{c}_i)`} />
+                        <div className="border border-gray-300 rounded-lg p-4 bg-gray-50">
+                            <BlockMath math={`L = \\lambda_{coord}\\sum_i[(x_i - \\hat{x}_i)^2 + (y_i - \\hat{y}_i)^2 + (w_i - \\hat{w}_i)^2 + (h_i - \\hat{h}_i)^2] + \\sum_i BCE(o_i, \\hat{o}_i) + \\sum_i CE(c_i, \\hat{c}_i)`} />
+                        </div>
 
                         <p className="text-lg leading-relaxed">
-                            Predictions are refined using Non Maximum Suppression to remove overlapping boxes.
+                            Predictions are filtered using Non Maximum Suppression to remove redundant overlapping detections.
                         </p>
                     </section>
 
@@ -78,17 +82,19 @@ const ObjectAnnotationBlog: React.FC = () => {
                         <h2 className="text-2xl font-semibold">Human in the Loop Verification</h2>
 
                         <p className="text-lg leading-relaxed">
-                            Each model prediction is reviewed by a human operator. The annotation interface displays a single image at a time with bounding boxes generated by YOLOv8. The operator approves or rejects the annotation, or makes manual adjustments. Human verified samples are recorded as ground truth.
+                            After inference, each prediction is reviewed by a human operator. The interface displays the detected bounding boxes for approval or correction. This creates a hybrid labeling pipeline where the model proposes and the human confirms.
                         </p>
 
-                        <BlockMath math={`\\theta \\leftarrow \\theta - \\eta \\nabla_{\\theta} L_{human}`} />
+                        <div className="border border-gray-300 rounded-lg p-4 bg-gray-50">
+                            <BlockMath math={`\\theta \\leftarrow \\theta - \\eta \\nabla_{\\theta} L_{human}`} />
+                        </div>
                     </section>
 
                     <section className="space-y-6">
                         <h2 className="text-2xl font-semibold">Data Management and Export</h2>
 
                         <p className="text-lg leading-relaxed">
-                            Approved annotations are exported in JSON, CSV, and PNG overlay formats to support standardized dataset preparation. The output integrates cleanly into training pipelines for detection models, robotics systems, or experimentation.
+                            Verified annotations are exported in JSON, CSV, and PNG formats. The final dataset integrates seamlessly with training pipelines for robotics, industrial inspection, and research.
                         </p>
 
                         <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
@@ -104,10 +110,10 @@ const ObjectAnnotationBlog: React.FC = () => {
                         <h2 className="text-2xl font-semibold">Applications</h2>
 
                         <ul className="list-disc ml-6 space-y-2 text-lg">
-                            <li>Robotics and embedded vision systems.</li>
-                            <li>Rapid dataset creation for research or prototyping.</li>
-                            <li>High precision annotation for industrial computer vision workloads.</li>
-                            <li>Bootstrapping new detection models with minimal labeling cost.</li>
+                            <li>Dataset creation for deep learning research.</li>
+                            <li>Robotics and real-time embedded vision systems.</li>
+                            <li>High precision annotation for industrial automation.</li>
+                            <li>Bootstrapping new detection models at low labeling cost.</li>
                         </ul>
                     </section>
 
@@ -115,18 +121,70 @@ const ObjectAnnotationBlog: React.FC = () => {
                         <h2 className="text-2xl font-semibold">References</h2>
 
                         <ul className="list-disc ml-6 space-y-2 text-lg">
-                            <li>Bochkovskiy et al. YOLOv4: Optimal Speed and Accuracy of Object Detection.</li>
-                            <li>Jocher et al. Ultralytics YOLOv8 Documentation and Model Implementations.</li>
-                            <li>Redmon et al. You Only Look Once: Unified Real-Time Object Detection.</li>
-                            <li>Goodfellow et al. Deep Learning. MIT Press.</li>
-                            <li>Girshick et al. Rich Feature Hierarchies for Accurate Object Detection.</li>
+
+                            <li>
+                                <a
+                                    href="https://arxiv.org/abs/2004.10934"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline"
+                                >
+                                    Bochkovskiy et al. YOLOv4: Optimal Speed and Accuracy of Object Detection.
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="https://docs.ultralytics.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline"
+                                >
+                                    Jocher et al. Ultralytics YOLOv8 Documentation.
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="https://arxiv.org/abs/1506.02640"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline"
+                                >
+                                    Redmon et al. You Only Look Once: Unified Real-Time Object Detection.
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="https://www.deeplearningbook.org/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline"
+                                >
+                                    Goodfellow et al. Deep Learning. MIT Press.
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    href="https://arxiv.org/abs/1311.2524"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-blue-700 hover:underline"
+                                >
+                                    Girshick et al. Rich Feature Hierarchies for Accurate Object Detection.
+                                </a>
+                            </li>
+
                         </ul>
                     </section>
 
                     <footer className="pt-6 border-t">
                         <p className="text-lg mb-4">
-                            The full implementation including model inference, annotation interface, and dataset export is available below.
+                            The full implementation including inference, annotation UI, and data export is available below.
                         </p>
+
                         <a
                             href="https://github.com/YourUsername/YourRepo"
                             target="_blank"

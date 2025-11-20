@@ -10,8 +10,8 @@ interface Post {
 const postsData: Post[] = [
   {
     date: 'Nov 20',
-    title: 'Deep Learning for Computer Vision: Human-in-the-Loop Annotation',
-    description: 'End-to-end workflow using YOLOv8 for automated detection with manual verification to produce high-quality annotated datasets.',
+    title: 'Deep Learning for Computer Vision: Human in the Loop Annotation',
+    description: 'End to end workflow using YOLOv8 for automated detection with manual verification to produce high quality annotated datasets.',
     url: '/blogs/Object-Annotation'
   }
   ,

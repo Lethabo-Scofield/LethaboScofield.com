@@ -25,7 +25,7 @@ const ConnectPage = () => {
             className="flex items-center space-x-4 p-4 rounded-lg border border-gray-200 hover:bg-gray-50 transition"
           >
             <Mail className="h-6 w-6 text-foreground" />
-            <span className="text-lg font-medium">scofieldlethabo@gmail.com</span>
+            <span className="text-lg font-medium">scofieldx911@gmail.com</span>
           </Link>
 
           <Link
