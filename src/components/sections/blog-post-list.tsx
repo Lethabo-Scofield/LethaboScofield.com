@@ -1,22 +1,33 @@
+import { portfolioPosts } from '@/lib/portfolio-posts';
 import Link from 'next/link';
 
 interface Post {
   date: string;
+  dateTime?: string;
   title: string;
   description?: string;
   url: string;
 }
 
 const postsData: Post[] = [
+  ...portfolioPosts.map((post) => ({
+    date: post.displayDate,
+    dateTime: post.date,
+    title: post.title,
+    description: post.description,
+    url: `/blogs/${post.slug}`,
+  })),
   {
-    date: 'Nov 20',
+    date: '20 November 2025',
+    dateTime: '2025-11-20',
     title: 'Deep Learning for Computer Vision: Human in the Loop Annotation',
     description: 'End to end workflow using YOLOv8 for automated detection with manual verification to produce high quality annotated datasets.',
     url: '/blogs/Object-Annotation'
   }
   ,
   {
-    date: 'Nov 16',
+    date: '16 November 2025',
+    dateTime: '2025-11-16',
     title: 'Multimodal Embedding Generator',
     description: 'A walkthrough of how images and text are transformed into a unified vector space.',
     url: '/blogs/multimodal-embedding'
@@ -32,7 +43,7 @@ const BlogPostList = () => {
           <li key={post.url} className="pb-5 border-b border-gray-200 last:border-none">
             <Link href={post.url} className="block group">
               <div className="flex flex-col sm:flex-row sm:items-start">
-                <time className="text-sm text-gray-500 mb-2 sm:mb-0 sm:w-24">
+                <time dateTime={post.dateTime} className="text-sm text-gray-500 mb-2 sm:mb-0 sm:w-24">
                   {post.date}
                 </time>
 

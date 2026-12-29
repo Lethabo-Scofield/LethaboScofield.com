@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteDescription, siteName, siteUrl } from "@/lib/site-metadata";
 import "./globals.css";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
@@ -6,8 +7,10 @@ import Script from "next/script";
 import 'katex/dist/katex.min.css';
 
 export const metadata: Metadata = {
-  title: "Lethabo (Scofield)",
-  description: "Making machines Think",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: "%s | Lethabo Scofield" },
+  description: siteDescription,
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -16,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-ZA">
       <body className="antialiased">
         <ErrorReporter />
         <Script
