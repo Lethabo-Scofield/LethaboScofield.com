@@ -153,6 +153,12 @@ export const portfolioPosts: PortfolioPost[] = [
   },
   {
     "slug": "finir-financial-execution-runtime",
+    "cover": {
+      "src": "/images/finir-v0-1-0.png",
+      "alt": "Trading comparables spreadsheet with financial metrics and highlighted formula errors",
+      "width": 1672,
+      "height": 941
+    },
     "title": "FinIR v0.1.0: An Execution Runtime for Financial AI",
     "date": "2026-09-05",
     "dateLabel": "Lethabo Scofield · 5 September 2026",
@@ -222,7 +228,31 @@ export const portfolioPosts: PortfolioPost[] = [
         "heading": "Connecting interpretation to execution",
         "paragraphs": [
           "Once there’s a structured instruction, FinIR can apply it to the relevant model and calculate the downstream effects. The workflow gives an analyst a chance to inspect both the interpretation and the result.",
-          "What interests me is how much can go wrong between those two steps. A calculation can be internally correct while answering the wrong question. By evaluating the interpretation separately, we can find that error at the point where it enters the workflow. [FinIR research release](https://www.olyxee.com/research/finir)"
+          "What interests me is how much can go wrong between those two steps. A calculation can be internally correct while answering the wrong question. By evaluating the interpretation separately, we can find that error at the point where it enters the workflow. [FinIR research release](https://www.olyxee.com/research/finir)",
+          "The diagrams below show what happens after a structured instruction reaches FinIR. The chart measures the runtime’s execution time. IntentBench evaluates how well the model interprets the original request."
+        ],
+        "images": [
+          {
+            "src": "/images/finir-intent/financial-model-graph.png",
+            "alt": "Three panels showing model inputs and formulas, a typed financial graph, and the nodes affected by a cost change",
+            "caption": "FinIR builds a typed dependency graph from financial inputs and formulas.",
+            "width": 1615,
+            "height": 745
+          },
+          {
+            "src": "/images/finir-intent/recomputation-example.png",
+            "alt": "A 4% COGS increase triggers recalculation of gross profit, gross margin, and EBITDA while unrelated nodes are reused",
+            "caption": "After an instruction is applied, FinIR recomputes the values that depend on the changed input.",
+            "width": 1600,
+            "height": 752
+          },
+          {
+            "src": "/images/finir-intent/execution-time-benchmark.png",
+            "alt": "Log-scale chart comparing full and incremental execution times at graph sizes from 98 to 100,000 nodes",
+            "caption": "FinIR runtime benchmark comparing full and incremental recomputation. At 100,000 nodes, the median times were 3,796.9 ms and 188.9 ms, respectively.",
+            "width": 1088,
+            "height": 603
+          }
         ]
       }
     ]
