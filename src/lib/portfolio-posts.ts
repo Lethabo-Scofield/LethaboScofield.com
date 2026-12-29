@@ -1,3 +1,11 @@
+export type ArticleImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
 type PortfolioPost = {
   slug: string;
   title: string;
@@ -5,7 +13,8 @@ type PortfolioPost = {
   dateLabel: string;
   displayDate: string;
   description: string;
-  sections: { heading?: string; paragraphs: string[] }[];
+  cover?: ArticleImage;
+  sections: { heading?: string; paragraphs: string[]; images?: ArticleImage[] }[];
 };
 
 export const portfolioPosts: PortfolioPost[] = [
@@ -59,11 +68,20 @@ export const portfolioPosts: PortfolioPost[] = [
     "date": "2026-11-14",
     "dateLabel": "Lethabo Scofield · 14 November 2026",
     "displayDate": "14 November 2026",
-    "description": "What the South African AI Awards recognition means for the Olyxee team and its research.",
+    "description": "What the South African AI Awards recognition meant for Olyxee, and what I learned about corporate strategy, AWS, and building customer relationships.",
     "sections": [
       {
         "paragraphs": [
           "On 13 November 2026, Olyxee was named a winner in **Best AI Research and Innovation** at the South African AI Awards in Sandton. As Olyxee’s founder, I’m proud of what the team put into the research and engineering behind that recognition. [Official winners list](https://southafricanaiawards.co.za/winners/) · [Olyxee announcement](https://www.olyxee.com/research/news/olyxee-wins-best-ai-research-and-innovation-2026)"
+        ],
+        "images": [
+          {
+            "src": "/images/south-african-ai-awards-2026/award-presentation.png",
+            "alt": "Lethabo Scofield receiving Olyxee’s award onstage",
+            "width": 1536,
+            "height": 1024,
+            "caption": "Accepting the award on behalf of Olyxee."
+          }
         ]
       },
       {
@@ -81,13 +99,57 @@ export const portfolioPosts: PortfolioPost[] = [
         ]
       },
       {
+        "heading": "What I learned from the people I met",
+        "paragraphs": [
+          "Some of the most useful conversations I had that evening were with the women pictured below. I got to learn more about corporate strategy, how the AWS cloud business works, and what account executives do to build relationships with customers.",
+          "I usually approach these questions from the engineering side. The conversations gave me a different set of questions to take back to Olyxee. How does a customer decide which problem is worth solving first? Who needs to be involved in a cloud decision? What does an account executive need to understand about the customer’s business before bringing in a technical team?",
+          "That was the value of networking for me that night. I got to hear how people in different roles think through decisions that eventually land on an engineering team’s desk."
+        ],
+        "images": [
+          {
+            "src": "/images/south-african-ai-awards-2026/awards-attendees.png",
+            "alt": "Five attendees together in front of the South African AI Awards backdrop",
+            "width": 1320,
+            "height": 914,
+            "caption": "Some of the people I met at the awards."
+          },
+          {
+            "src": "/images/south-african-ai-awards-2026/awards-dinner.png",
+            "alt": "Lethabo Scofield and fellow guests seated at dinner with the trophy",
+            "width": 1152,
+            "height": 1536,
+            "caption": "With fellow guests at the awards dinner."
+          }
+        ]
+      },
+      {
         "heading": "What the milestone means to me",
         "paragraphs": [
           "The award belongs to the Olyxee team. The work spans research, software engineering, infrastructure, and evaluation. A result that looks promising in an experiment still has to survive the kinds of incomplete data, changing rules, and conflicting records that businesses deal with every day.",
           "The question I’m taking forward is how to make these systems useful enough to operate inside a business and transparent enough that the people responsible for the outcome can understand what happened."
+        ],
+        "images": [
+          {
+            "src": "/images/south-african-ai-awards-2026/trophy-detail.png",
+            "alt": "Lethabo Scofield looking down at Olyxee’s trophy",
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "/images/south-african-ai-awards-2026/trophy-portrait.png",
+            "alt": "Lethabo Scofield posing with the Best AI Research and Innovation trophy",
+            "width": 1024,
+            "height": 1536
+          }
         ]
       }
-    ]
+    ],
+    "cover": {
+      "src": "/images/south-african-ai-awards-2026/winner-banner.png",
+      "alt": "Olyxee’s 2026 Best AI Research and Innovation winner graphic",
+      "width": 1774,
+      "height": 887
+    }
   },
   {
     "slug": "finir-financial-execution-runtime",

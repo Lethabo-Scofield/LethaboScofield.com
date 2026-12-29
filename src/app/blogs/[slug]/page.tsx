@@ -3,7 +3,7 @@ import { articleMetadata } from "@/lib/site-metadata";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Header from "@/components/sections/header";
-import { portfolioPosts } from "@/lib/portfolio-posts";
+import { portfolioPosts, type ArticleImage } from "@/lib/portfolio-posts";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return articleMetadata({
     ...post,
-    image: slug === "evolve-the-harness" ? "/images/evolve-the-harness.png" : undefined,
+    image: post.cover?.src ?? (slug === "evolve-the-harness" ? "/images/evolve-the-harness.png" : undefined),
   });
 }
 
@@ -40,6 +40,22 @@ function renderParagraph(text: string) {
   });
 }
 
+function ArticleFigure({ image, priority = false }: { image: ArticleImage; priority?: boolean }) {
+  return (
+    <figure>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        className="h-auto w-full rounded-lg"
+        priority={priority}
+      />
+      {image.caption && <figcaption className="mt-2 text-sm text-gray-600">{image.caption}</figcaption>}
+    </figure>
+  );
+}
+
 export default async function PortfolioArticle({ params }: PageProps) {
   const { slug } = await params;
   const post = portfolioPosts.find((article) => article.slug === slug);
@@ -57,6 +73,7 @@ export default async function PortfolioArticle({ params }: PageProps) {
               <time dateTime={post.date}>{post.displayDate}</time>
             </p>
           </header>
+          {post.cover && <ArticleFigure image={post.cover} priority />}
           {post.slug === "evolve-the-harness" && (
             <figure>
               <Image
@@ -74,6 +91,11 @@ export default async function PortfolioArticle({ params }: PageProps) {
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="text-lg leading-relaxed">{renderParagraph(paragraph)}</p>
               ))}
+              {section.images?.length === 2 && section.images.every(({ width, height }) => height > width) ? (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {section.images.map((image) => <ArticleFigure key={image.src} image={image} />)}
+                </div>
+              ) : section.images?.map((image) => <ArticleFigure key={image.src} image={image} />)}
             </section>
           ))}
         </article>
